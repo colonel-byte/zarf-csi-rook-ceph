@@ -76,7 +76,8 @@ components:
     charts:
       - name: rook-ceph
         valuesFiles:
-          - path: values/upstream-operator.yml
+          - path: values/upstream-operator-seed.yml
+            enableTemplating: true
   - name: cluster-chart
     optional: true
     selector:
