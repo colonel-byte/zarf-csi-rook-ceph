@@ -28,7 +28,8 @@ on:
       - main
     paths:
       - .github/renovate.json5
-      - .github/workflows/renovate.yaml
+      - .github/workflows/renovate-run.yaml
+      - .github/workflows/renvote.yml
 
 # No write anywhere: Renovate is handed the app token minted below and does every write
 # with that, so GITHUB_TOKEN is only along for the ride.
