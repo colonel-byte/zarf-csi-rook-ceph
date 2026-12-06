@@ -1,0 +1,30 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/zarf-dev/zarf/main/zarf.schema.json
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+metadata:
+  name: devfindimages
+values:
+  files:
+    - ../../values.yaml
+components:
+  - name: operator-chart
+    optional: true
+    import:
+      local:
+        - path: ../../operator/component.yaml
+    charts:
+      - name: rook-ceph
+        valuesFiles:
+          - path: ../../values/upstream-operator.yml
+            enableTemplating: true
+  - name: cluster-chart
+    optional: true
+    import:
+      local:
+        - path: ../../cluster/component.yaml
+    charts:
+      - name: rook-ceph-cluster
+        valuesFiles:
+          - path: ../../values/upstream-cluster.yml
+            enableTemplating: true

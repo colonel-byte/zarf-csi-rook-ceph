@@ -22,8 +22,6 @@ values:
 components:
   - name: operator-images
     optional: true
-    selector:
-      flavor: upstream
     images:
       - name: ghcr.io/rook/ceph:v1.21.3
       - name: ghcr.io/rook/rook-ceph:1.21.3
@@ -37,15 +35,11 @@ components:
       - name: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
   - name: cluster-images
     optional: true
-    selector:
-      flavor: upstream
     images:
       - name: ghcr.io/rook/rook-ceph-cluster:1.21.3
       - name: quay.io/ceph/ceph:v20.2.4
   - name: operator-seed-chart
     optional: true
-    selector:
-      flavor: upstream
     import:
       local:
         - path: ./operator/component.yaml
@@ -56,8 +50,6 @@ components:
             enableTemplating: true
   - name: cluster-seed-chart
     optional: true
-    selector:
-      flavor: upstream
     import:
       local:
         - path: ./cluster/component.yaml
@@ -68,8 +60,6 @@ components:
             enableTemplating: true
   - name: operator-chart
     optional: true
-    selector:
-      flavor: upstream
     import:
       local:
         - path: ./operator/component.yaml
@@ -80,15 +70,14 @@ components:
             enableTemplating: true
   - name: cluster-chart
     optional: true
-    selector:
-      flavor: upstream
     import:
       local:
         - path: ./cluster/component.yaml
     charts:
       - name: rook-ceph-cluster
         valuesFiles:
-          - path: values/upstream-cluster.yml
+          - path: values/upstream-cluster-seed.yml
+            enableTemplating: true
   - name: registry-bucket
     optional: true
     manifests:
