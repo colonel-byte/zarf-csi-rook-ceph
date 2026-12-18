@@ -26,7 +26,7 @@ components:
       - name: ghcr.io/rook/ceph:v1.21.4
       - name: ghcr.io/rook/rook-ceph:1.21.4
       - name: quay.io/cephcsi/ceph-csi-operator:v1.1.0
-      - name: quay.io/cephcsi/cephcsi:v3.18.1
+      - name: quay.io/cephcsi/cephcsi:v3.18.2
       - name: quay.io/csiaddons/k8s-sidecar:v0.15.1
       - name: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
       - name: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
