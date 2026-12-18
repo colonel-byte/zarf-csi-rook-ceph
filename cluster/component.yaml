@@ -25,7 +25,7 @@ component:
       helmRepository:
         url: https://ceph.github.io/ceph-csi-operator
         # renovate: datasource=helm depName=ceph-csi-drivers registryUrl=https://ceph.github.io/ceph-csi-operator
-        version: 1.1.0
+        version: 1.1.1
       valuesFiles:
         - path: ../values/base-csi-driver.yml
           enableTemplating: true
